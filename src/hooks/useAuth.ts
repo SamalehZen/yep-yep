@@ -100,6 +100,7 @@ export function useAuth() {
         })
       }
 
+      setState(prev => ({ ...prev, loading: false }))
       return { data, error: null }
     } catch (error: any) {
       setState(prev => ({ ...prev, error: error.message, loading: false }))
@@ -114,6 +115,10 @@ export function useAuth() {
         provider: 'google',
       });
       if (error) throw error;
+
+      // Although signInWithOAuth redirects, it's good practice to handle the loading state.
+      // In the case of a popup, this will be important.
+      setState(prev => ({ ...prev, loading: false }));
       return { data, error: null };
     } catch (error: any) {
       setState(prev => ({ ...prev, error: error.message, loading: false }));
@@ -159,6 +164,10 @@ export function useAuth() {
       })
 
       if (error) throw error
+
+      // The onAuthStateChange listener will update the user and session.
+      // We set loading to false here to indicate that the signIn operation itself is complete.
+      setState(prev => ({ ...prev, loading: false }))
       return { data, error: null }
     } catch (error: any) {
       setState(prev => ({ ...prev, error: error.message, loading: false }))
@@ -172,6 +181,7 @@ export function useAuth() {
     try {
       const { error } = await supabase.auth.signOut()
       if (error) throw error
+      setState(prev => ({ ...prev, loading: false }))
     } catch (error: any) {
       setState(prev => ({ ...prev, error: error.message, loading: false }))
     }
